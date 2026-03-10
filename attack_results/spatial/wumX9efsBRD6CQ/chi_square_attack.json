@@ -1,0 +1,7 @@
+{
+  "attack_name": "Chi-Square Attack",
+  "stego_detected": true,
+  "metric_value": 1.4927320827864168,
+  "chi2_statistic": 189.57697451387494,
+  "p_value": 0.0002692490987862284
+}

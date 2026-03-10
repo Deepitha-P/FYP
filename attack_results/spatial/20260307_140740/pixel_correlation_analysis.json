@@ -1,0 +1,7 @@
+{
+  "attack_name": "Pixel Correlation Analysis",
+  "stego_detected": false,
+  "metric_value": 0.9523575675836617,
+  "corr_horizontal": 0.9500387141959591,
+  "corr_vertical": 0.9546764209713645
+}

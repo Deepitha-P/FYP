@@ -1,0 +1,99 @@
+{
+  "message_id": "wumX9efsBRD6CQ",
+  "stego_file": "XDRcj-p0.png",
+  "timestamp": "2026-03-07T14:15:54.185739",
+  "feasible_count": 7,
+  "total_attacks": 15,
+  "attacks": [
+    {
+      "attack_name": "RS Steganalysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": null
+    },
+    {
+      "attack_name": "Chi-Square Attack",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 1.4927320827864168
+    },
+    {
+      "attack_name": "Histogram Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 0.4439971478561033
+    },
+    {
+      "attack_name": "Sample Pair Analysis",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 0.22387999999999955
+    },
+    {
+      "attack_name": "Difference Image Attack",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 2.5232065001981767
+    },
+    {
+      "attack_name": "Bit Plane Analysis",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 0.9998773368404865
+    },
+    {
+      "attack_name": "Visual Steganalysis",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 16253.485747796847
+    },
+    {
+      "attack_name": "Entropy Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 6.373845829005012
+    },
+    {
+      "attack_name": "Noise Analysis",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 4.372799136830054
+    },
+    {
+      "attack_name": "Pixel Correlation Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 0.9463794519827771
+    },
+    {
+      "attack_name": "DCT Coefficient Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 0.0
+    },
+    {
+      "attack_name": "JPEG Block Artifact Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 0.2676363611915997
+    },
+    {
+      "attack_name": "Quantization Table Analysis",
+      "feasible": true,
+      "stego_detected": true,
+      "metric_value": 18.903562174137896
+    },
+    {
+      "attack_name": "Frequency Domain Statistical Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 5.128526558195454
+    },
+    {
+      "attack_name": "Wavelet Coefficient Analysis",
+      "feasible": false,
+      "stego_detected": false,
+      "metric_value": 405.5071315643996
+    }
+  ]
+}

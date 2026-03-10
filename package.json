@@ -1,0 +1,12 @@
+{
+  "name": "iwt-rhotrix-steganography-client-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client-server website for IWT Rhotrix steganography (browser embed/extract + server relay).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
+

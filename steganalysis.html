@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Steganalysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <h1>Steganalysis Dashboard</h1>
+
+    <div class="upload-container">
+        <label>Upload Cover Image:</label>
+        <input type="file" id="coverInput" accept="image/*">
+
+        <label>Upload Stego Image:</label>
+        <input type="file" id="stegoInput" accept="image/*">
+
+        <button id="runAnalysisBtn">Run Steganalysis</button>
+    </div>
+
+    <div class="results">
+        <h2>Histogram Comparison</h2>
+        <canvas id="histogramChart"></canvas>
+
+        <h2>Chi-Square Result</h2>
+        <p id="chiSquareResult"></p>
+
+        <h2>Entropy Comparison</h2>
+        <p id="entropyResult"></p>
+
+        <h2>Pixel Correlation</h2>
+        <p id="corrResult"></p>
+
+        <h2>Bit Planes (LSB Visualization)</h2>
+        <div id="bitPlaneContainer"></div>
+
+        <h2>DWT (Wavelet Coefficient Analysis)</h2>
+        <p id="dwtResult"></p>
+    </div>
+
+    <script src="steganalysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "attack_name": "JPEG Block Artifact Analysis",
+  "stego_detected": false,
+  "metric_value": 0.2676363611915997,
+  "boundary_strength": 7.355342508118137
+}

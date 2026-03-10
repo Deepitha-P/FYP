@@ -1,0 +1,101 @@
+{
+  "spatial_results": [
+    {
+      "attack_name": "RS Steganalysis",
+      "stego_detected": false,
+      "metric_value": null,
+      "error": "boolean index did not match indexed array along axis 0; size of axis is 50459 but size of corresponding boolean axis is 50460"
+    },
+    {
+      "attack_name": "Chi-Square Attack",
+      "stego_detected": true,
+      "metric_value": 1.4927320827864168,
+      "chi2_statistic": 189.57697451387494,
+      "p_value": 0.0002692490987862284
+    },
+    {
+      "attack_name": "Histogram Analysis",
+      "stego_detected": false,
+      "metric_value": 0.4439971478561033,
+      "smoothness": 0.0001712057409364648
+    },
+    {
+      "attack_name": "Sample Pair Analysis",
+      "stego_detected": true,
+      "metric_value": 0.22387999999999955,
+      "pair_count": 50000
+    },
+    {
+      "attack_name": "Difference Image Attack",
+      "stego_detected": true,
+      "metric_value": 2.5232065001981767,
+      "max_diff": 121.0
+    },
+    {
+      "attack_name": "Bit Plane Analysis",
+      "stego_detected": true,
+      "metric_value": 0.9998773368404865,
+      "lsb_entropy": 0.9998773368404865
+    },
+    {
+      "attack_name": "Visual Steganalysis",
+      "stego_detected": true,
+      "metric_value": 16253.485747796847
+    },
+    {
+      "attack_name": "Entropy Analysis",
+      "stego_detected": false,
+      "metric_value": 6.373845829005012
+    },
+    {
+      "attack_name": "Noise Analysis",
+      "stego_detected": true,
+      "metric_value": 4.372799136830054,
+      "peak_ratio": 0.39752650176678367
+    },
+    {
+      "attack_name": "Pixel Correlation Analysis",
+      "stego_detected": false,
+      "metric_value": 0.9463794519827771,
+      "corr_horizontal": 0.9438487730153763,
+      "corr_vertical": 0.9489101309501778
+    }
+  ],
+  "transform_results": [
+    {
+      "attack_name": "DCT Coefficient Analysis",
+      "stego_detected": false,
+      "metric_value": 0.0,
+      "statistical_anomaly": 0.0
+    },
+    {
+      "attack_name": "JPEG Block Artifact Analysis",
+      "stego_detected": false,
+      "metric_value": 0.2676363611915997,
+      "boundary_strength": 7.355342508118137
+    },
+    {
+      "attack_name": "Quantization Table Analysis",
+      "stego_detected": true,
+      "metric_value": 18.903562174137896
+    },
+    {
+      "attack_name": "Frequency Domain Statistical Analysis",
+      "stego_detected": false,
+      "metric_value": 5.128526558195454
+    },
+    {
+      "attack_name": "Wavelet Coefficient Analysis",
+      "stego_detected": false,
+      "metric_value": 405.5071315643996
+    }
+  ],
+  "summary": {
+    "run_id": "wumX9efsBRD6CQ",
+    "timestamp": "2026-03-07T14:15:54.182550",
+    "stego_detected_count": 7,
+    "total_attacks": 15,
+    "spatial_dir": "c:\\Users\\Bevina R\\Downloads\\fyp_cur\\attack_results\\spatial\\wumX9efsBRD6CQ",
+    "transform_dir": "c:\\Users\\Bevina R\\Downloads\\fyp_cur\\attack_results\\transform\\wumX9efsBRD6CQ"
+  }
+}

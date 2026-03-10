@@ -1,0 +1,16 @@
+Attack,Stego Detected,Message Extracted,PSNR,MSE,SSIM,Entropy
+RS Steganalysis,No,N/A,61.0677,0.0509,0.9995,5.8978
+Chi-Square Attack,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Histogram Analysis,No,Yes,61.0677,0.0509,0.9995,5.8978
+Sample Pair Analysis,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Difference Image Attack,No,Yes,61.0677,0.0509,0.9995,5.8978
+Bit Plane Analysis,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Visual Steganalysis,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Entropy Analysis,No,Yes,61.0677,0.0509,0.9995,5.8978
+Noise Analysis,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Pixel Correlation Analysis,No,Yes,61.0677,0.0509,0.9995,5.8978
+DCT Coefficient Analysis,No,Yes,61.0677,0.0509,0.9995,5.8978
+JPEG Block Artifact Analysis,No,Yes,61.0677,0.0509,0.9995,5.8978
+Quantization Table Analysis,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Frequency Domain Statistical Analysis,Yes,Yes,61.0677,0.0509,0.9995,5.8978
+Wavelet Coefficient Analysis,No,Yes,61.0677,0.0509,0.9995,5.8978

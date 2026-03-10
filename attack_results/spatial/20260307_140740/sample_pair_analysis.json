@@ -1,0 +1,6 @@
+{
+  "attack_name": "Sample Pair Analysis",
+  "stego_detected": true,
+  "metric_value": 0.1499799999999997,
+  "pair_count": 50000
+}

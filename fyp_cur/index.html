@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IWT Rhotrix Steganography</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> IWT Rhotrix Steganography</h1>
+            <p>Advanced Image Steganography using Integer Wavelet Transform and Rhotrix</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Mode Selection -->
+            <div class="mode-section">
+                <div class="mode-card">
+                    <h2><i class="fas fa-tasks"></i> Choose Operation Mode</h2>
+                    <div class="mode-buttons">
+                        <button id="encodeModeBtn" class="mode-btn active">
+                            <i class="fas fa-lock"></i>
+                            <h3>Encode Mode</h3>
+                            <p>Hide a secret image inside a cover image</p>
+                        </button>
+                        <button id="decodeModeBtn" class="mode-btn">
+                            <i class="fas fa-unlock"></i>
+                            <h3>Decode Mode</h3>
+                            <p>Extract a secret image from a stego image</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <h2><i class="fas fa-upload"></i> Upload Images</h2>
+                    <div class="upload-grid" id="uploadGrid">
+                        <!-- Content will be dynamically generated based on mode -->
+                    </div>
+                    
+                    <!-- Metadata Section for Decode Mode -->
+                    <div class="metadata-section" id="metadataSection" style="display: none;">
+                        <h3><i class="fas fa-database"></i> Metadata (Optional but Recommended)</h3>
+                        <div class="metadata-upload">
+                            <div class="metadata-status" id="metadataStatus">
+                                <i class="fas fa-info-circle"></i>
+                                <span>No metadata uploaded. Decoding will use simplified extraction.</span>
+                            </div>
+                            <div class="metadata-controls">
+                                <input type="file" id="metaInput" accept=".json" hidden>
+                                <button id="uploadMetaBtn" class="btn btn-outline">
+                                    <i class="fas fa-upload"></i> Upload Metadata
+                                </button>
+                                <button id="clearMetaBtn" class="btn btn-outline" style="display: none;">
+                                    <i class="fas fa-times"></i> Clear Metadata
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section" id="controlsSection" style="display: none;">
+                <div class="control-card">
+                    <h3><i class="fas fa-cogs"></i> Steganography Controls</h3>
+                    <div class="control-group">
+                        <label for="kBits">LSB Bits (k):</label>
+                        <input type="range" id="kBits" min="1" max="8" value="4" class="slider">
+                        <span id="kValue">4</span>
+                    </div>
+                    <div class="button-group">
+                        <button id="processBtn" class="btn btn-primary" disabled>
+                            <i class="fas fa-play"></i> Process
+                        </button>
+                        <button id="clearBtn" class="btn btn-outline">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client-Server Transfer Section -->
+            <div class="transfer-section" id="transferSection" style="display: none;">
+                <div class="transfer-card">
+                    <h3><i class="fas fa-paper-plane"></i> Send / Receive (Client–Server)</h3>
+                    <div class="transfer-grid">
+                        <div class="transfer-pane" id="sendPane">
+                            <h4><i class="fas fa-share-square"></i> Send Stego Image</h4>
+                            <p>Uploads the generated stego image (and metadata) so you can share a code/link with another user.</p>
+                            <div class="button-group">
+                                <button id="sendToServerBtn" class="btn btn-secondary" disabled>
+                                    <i class="fas fa-cloud-upload-alt"></i> Send to Server
+                                </button>
+                            </div>
+                            <div class="share-result" id="shareResult" style="display: none;">
+                                <div class="share-row">
+                                    <span class="share-label">Share code</span>
+                                    <code id="shareCode">-</code>
+                                </div>
+                                <div class="share-row share-link-row">
+                                    <span class="share-label">Link</span>
+                                    <input id="shareLink" class="share-link" readonly value="">
+                                    <button id="copyShareLinkBtn" class="btn btn-outline btn-small" type="button">
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                                <p class="share-hint">Receiver can open the link or paste the share code in Decode mode.</p>
+                            </div>
+                        </div>
+
+                        <div class="transfer-pane" id="receivePane">
+                            <h4><i class="fas fa-download"></i> Receive Stego Image</h4>
+                            <p>Enter a share code to download the stego image (and metadata if available), then click Process to extract.</p>
+                            <div class="receive-controls">
+                                <input id="receiveCodeInput" class="receive-input" placeholder="Enter share code (e.g. AbCdEf12)" />
+                                <button id="receiveFromServerBtn" class="btn btn-secondary" type="button">
+                                    <i class="fas fa-cloud-download-alt"></i> Fetch
+                                </button>
+                            </div>
+                            <div class="receive-status" id="receiveStatus"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3><i class="fas fa-image"></i> Stego Image</h3>
+                        <div class="image-container">
+                            <canvas id="stegoCanvas"></canvas>
+                        </div>
+                        <div class="image-info">
+                            <p>Cover image with hidden secret</p>
+                            <div class="download-buttons">
+                            <button id="downloadStego" class="btn btn-download">
+                                <i class="fas fa-download"></i> Download Image
+                            </button>
+
+                            <button id="downloadMetaBtn" class="btn btn-download" style="display: none;">
+                                <i class="fas fa-database"></i> Download Metadata
+                            </button>
+
+                            <a href="steganalysis.html" 
+                                class="btn btn-download"
+                                style="padding: 10px 20px; background: #4455ff; color: white; display: inline-block; border-radius: 8px; text-align:center;">
+                                Steganalysis Dashboard
+                            </a>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3><i class="fas fa-unlock"></i> Recovered Secret</h3>
+                        <div class="image-container">
+                            <canvas id="recoveredCanvas"></canvas>
+                        </div>
+                        <div class="image-info">
+                            <p>Extracted secret image</p>
+                            <button id="downloadRecovered" class="btn btn-download">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-card">
+                    <h3><i class="fas fa-chart-line"></i> Quality Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="metric-label">Cover PSNR:</span>
+                            <span class="metric-value" id="coverPSNR">-</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Processing Time:</span>
+                            <span class="metric-value" id="processingTime">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 IWT Rhotrix Steganography. Advanced Image Hiding Technology.</p>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing images...</p>
+        </div>
+    </div>
+
+    <script src="iwt-steganography.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

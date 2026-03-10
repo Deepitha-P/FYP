@@ -1,0 +1,6 @@
+{
+  "attack_name": "Difference Image Attack",
+  "stego_detected": false,
+  "metric_value": 0.05043598890210067,
+  "max_diff": 1.0
+}

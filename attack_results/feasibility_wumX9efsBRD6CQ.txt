@@ -1,0 +1,24 @@
+Steganalysis Feasibility Report
+==================================================
+Message ID: wumX9efsBRD6CQ
+Stego file: XDRcj-p0.png
+Timestamp: 2026-03-07T14:15:54.185739
+Summary: 7/15 attacks detected stego (feasible for attacker)
+
+Per-attack:
+--------------------------------------------------
+  RS Steganalysis: Feasible = No
+  Chi-Square Attack: Feasible = Yes
+  Histogram Analysis: Feasible = No
+  Sample Pair Analysis: Feasible = Yes
+  Difference Image Attack: Feasible = Yes
+  Bit Plane Analysis: Feasible = Yes
+  Visual Steganalysis: Feasible = Yes
+  Entropy Analysis: Feasible = No
+  Noise Analysis: Feasible = Yes
+  Pixel Correlation Analysis: Feasible = No
+  DCT Coefficient Analysis: Feasible = No
+  JPEG Block Artifact Analysis: Feasible = No
+  Quantization Table Analysis: Feasible = Yes
+  Frequency Domain Statistical Analysis: Feasible = No
+  Wavelet Coefficient Analysis: Feasible = No

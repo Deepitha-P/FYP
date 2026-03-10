@@ -1,0 +1,6 @@
+{
+  "attack_name": "Bit Plane Analysis",
+  "stego_detected": true,
+  "metric_value": 0.9827746846874976,
+  "lsb_entropy": 0.9827746846874976
+}
